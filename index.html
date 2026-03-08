@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Leseübung B2</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#cfefff;
+margin:0;
+padding:40px;
+}
+
+.container{
+max-width:950px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 14px rgba(0,0,0,0.15);
+}
+
+h2{
+margin-top:0;
+}
+
+.textbox{
+background:#f5f5f5;
+padding:22px;
+border-radius:8px;
+line-height:1.7;
+margin-bottom:30px;
+font-size:16px;
+}
+
+.question{
+margin-bottom:18px;
+padding:12px;
+border-bottom:1px solid #eee;
+}
+
+.buttons button{
+margin-right:10px;
+padding:7px 15px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+transition:0.25s;
+background:#e0e0e0;
+}
+
+.buttons button:hover{
+transform:scale(1.1);
+}
+
+.correct{
+background:#4CAF50 !important;
+color:white;
+}
+
+.wrong{
+background:#e53935 !important;
+color:white;
+}
+
+.answer{
+font-size:14px;
+margin-top:5px;
+display:none;
+}
+
+.retryBtn{
+background:#f57c00;
+color:white;
+padding:10px 22px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+margin-top:25px;
+transition:0.2s;
+}
+
+.retryBtn:hover{
+background:#d96b00;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Lesen Sie den Text und entscheiden Sie: Richtig oder Falsch?</h2>
+
+<div class="textbox">
+
+Viele Städte in Europa versuchen derzeit, ihre Innenstädte lebenswerter zu machen. In den letzten Jahrzehnten haben Autos immer mehr Platz im öffentlichen Raum eingenommen. Dadurch entstanden zwar bequemere Transportmöglichkeiten, gleichzeitig wurden jedoch viele Stadtzentren lauter, stärker verschmutzt und für Fußgänger weniger attraktiv.
+
+Einige Städte haben deshalb beschlossen, den Autoverkehr in bestimmten Bereichen deutlich zu reduzieren. Statt Parkplätzen entstehen dort neue Grünflächen, Fahrradwege oder kleine Plätze, auf denen Menschen sich treffen können. Kritiker argumentieren jedoch, dass solche Maßnahmen besonders für Menschen problematisch sind, die außerhalb der Stadt wohnen und auf ihr Auto angewiesen sind.
+
+Befürworter der Veränderungen weisen dagegen darauf hin, dass langfristig alle Einwohner profitieren könnten. Studien zeigen nämlich, dass weniger Verkehr nicht nur die Luftqualität verbessert, sondern auch lokale Geschäfte stärken kann, weil Menschen sich länger in attraktiven Stadtzentren aufhalten.
+
+Ein interessantes Beispiel ist die Stadt Gent in Belgien. Dort wurde ein Verkehrssystem eingeführt, das Autofahrten im Zentrum stark einschränkt. Anfangs gab es viel Kritik von Geschäftsinhabern. Einige Jahre später zeigte sich jedoch, dass viele Geschäfte sogar höhere Umsätze erzielen konnten, weil mehr Menschen zu Fuß oder mit dem Fahrrad in die Innenstadt kamen.
+
+Dennoch bleibt die Diskussion über solche Veränderungen komplex. Experten betonen, dass jede Stadt individuelle Lösungen entwickeln muss, da Infrastruktur, Bevölkerungsstruktur und wirtschaftliche Bedingungen sehr unterschiedlich sein können.
+
+</div>
+
+
+<div class="question" data-answer="falsch">
+1. In europäischen Städten gibt es heute weniger Autos als früher.
+<div class="buttons">
+<button onclick="check(this,'richtig')">Richtig</button>
+<button onclick="check(this,'falsch')">Falsch</button>
+</div>
+<div class="answer">Richtige Antwort: Falsch</div>
+</div>
+
+
+<div class="question" data-answer="richtig">
+2. Einige Städte bauen Parkplätze zu Grünflächen oder Fahrradwegen um.
+<div class="buttons">
+<button onclick="check(this,'richtig')">Richtig</button>
+<button onclick="check(this,'falsch')">Falsch</button>
+</div>
+<div class="answer">Richtige Antwort: Richtig</div>
+</div>
+
+
+<div class="question" data-answer="richtig">
+3. Manche Menschen kritisieren die Veränderungen im Verkehrssystem.
+<div class="buttons">
+<button onclick="check(this,'richtig')">Richtig</button>
+<button onclick="check(this,'falsch')">Falsch</button>
+</div>
+<div class="answer">Richtige Antwort: Richtig</div>
+</div>
+
+
+<div class="question" data-answer="falsch">
+4. Studien zeigen, dass weniger Autos lokale Geschäfte schwächen.
+<div class="buttons">
+<button onclick="check(this,'richtig')">Richtig</button>
+<button onclick="check(this,'falsch')">Falsch</button>
+</div>
+<div class="answer">Richtige Antwort: Falsch</div>
+</div>
+
+
+<div class="question" data-answer="falsch">
+5. In Gent waren Geschäftsinhaber von Anfang an begeistert von der neuen Verkehrsregelung.
+<div class="buttons">
+<button onclick="check(this,'richtig')">Richtig</button>
+<button onclick="check(this,'falsch')">Falsch</button>
+</div>
+<div class="answer">Richtige Antwort: Falsch</div>
+</div>
+
+
+<div class="question" data-answer="richtig">
+6. Experten glauben, dass jede Stadt eigene Lösungen finden muss.
+<div class="buttons">
+<button onclick="check(this,'richtig')">Richtig</button>
+<button onclick="check(this,'falsch')">Falsch</button>
+</div>
+<div class="answer">Richtige Antwort: Richtig</div>
+</div>
+
+
+<button class="retryBtn" onclick="location.reload()">Erneut versuchen</button>
+
+</div>
+
+<script>
+
+function check(btn,choice){
+
+let question=btn.closest(".question")
+let correct=question.dataset.answer
+let buttons=question.querySelectorAll("button")
+let answerText=question.querySelector(".answer")
+
+buttons.forEach(b=>b.disabled=true)
+
+if(choice===correct){
+
+btn.classList.add("correct")
+
+}else{
+
+btn.classList.add("wrong")
+
+buttons.forEach(b=>{
+if(b.textContent.toLowerCase()===correct){
+b.classList.add("correct")
+}
+})
+
+answerText.style.display="block"
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
